@@ -353,10 +353,17 @@ function show(halaman) {
 
 // klik menu di sidebar
 document.querySelector('.sidebar').addEventListener('click', function (e) {
-    const halaman = e.target.dataset.page;
-    if (halaman) {
+    // closest() supaya klik di logo / ikon juga terbaca
+    const tujuan = e.target.closest('[data-page]');
+    if (tujuan) {
         e.preventDefault();
-        show(halaman);
+        show(tujuan.dataset.page);
+
+        // di layar sempit, menu menutup sendiri setelah dipilih
+        const menu = ambil('menu-sidebar');
+        if (menu.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
     }
 });
 

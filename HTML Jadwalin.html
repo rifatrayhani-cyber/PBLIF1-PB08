@@ -18,8 +18,11 @@
         <button id="btn-tema-login" type="button" class="btn btn-outline-secondary btn-sm btn-tema-login" onclick="ubahTema()" title="Terang / Gelap"></button>
         <div class="card login-card border-0"><div class="row g-0">
             <div class="col-md-6 login-left d-flex flex-column justify-content-center">
-                <h2 class="fw-bold mb-3">Jadwalin</h2>
-                <p class="lead text-white-50">Kelola agenda, peserta, dan kehadiran kegiatan organisasi mahasiswa dalam satu tempat.</p>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                 <span class="logo-badge logo-badge-lg"><img src="LOGOFIXJADWALIN.png" alt="Logo Jadwalin"></span>
+                 <h2 class="fw-bold m-0">Jadwalin</h2>
+                </div>
+                <p class="lead text-white login-desc">Kelola agenda, peserta, dan kehadiran kegiatan organisasi mahasiswa dalam satu tempat.</p>
             </div>
             <div class="col-md-6 login-right">
                 <h4 class="fw-bold mb-2">Masuk</h4>
@@ -34,41 +37,45 @@
         </div></div>
     </div>
 
-    <!-- APLIKASI -->
+    
+  <!-- APLIKASI -->
     <div id="app" class="main-wrapper d-none flex-grow-1">
 
         <div class="sidebar p-3 text-white">
-            <h4 class="fw-bold px-3 py-2 border-bottom border-secondary mb-4">
-                <a href="#" class="text-white text-decoration-none d-block" data-page="dashboard">Jadwalin</a>
+            <h4 class="fw-bold px-3 py-2 border-bottom border-secondary mb-2 mb-lg-4 d-flex justify-content-between align-items-center">
+                <a href="#" class="text-white text-decoration-none d-flex align-items-center gap-2" data-page="dashboard">
+                    <span class="logo-badge logo-badge-sm"><img src="LOGOFIXJADWALIN.png" alt="Logo Jadwalin"></span>Jadwalin
+                </a>
+                <button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu-sidebar" title="Menu"><i class="bi bi-list"></i></button>
             </h4>
-            <ul class="nav nav-pills flex-column">
-                <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
-                <li><a href="#" class="nav-link" data-page="kegiatan">Kegiatan</a></li>
-                <li class="admin-only"><a href="#" class="nav-link" data-page="anggota">Anggota</a></li>
-                <li class="admin-only"><a href="#" class="nav-link" data-page="peserta">Peserta</a></li>
-                <li class="admin-only"><a href="#" class="nav-link" data-page="kategori">Kategori</a></li>
-                <li class="admin-only border-top pt-2 mt-2"><a href="#" class="nav-link" data-page="laporan">Laporan</a></li>
-                <li class="mt-4"><a href="#" class="nav-link text-warning fw-bold" onclick="logout()">Logout</a></li>
+            <ul class="nav nav-pills flex-column collapse d-lg-block" id="menu-sidebar">
+                <li><a href="#" class="nav-link active" data-page="dashboard"><i class="bi bi-house"></i>Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-page="kegiatan"><i class="bi bi-calendar-week"></i>Kegiatan</a></li>
+                <li class="admin-only"><a href="#" class="nav-link" data-page="anggota"><i class="bi bi-people"></i>Anggota</a></li>
+                <li class="admin-only"><a href="#" class="nav-link" data-page="peserta"><i class="bi bi-person-check"></i>Peserta</a></li>
+                <li class="admin-only"><a href="#" class="nav-link" data-page="kategori"><i class="bi bi-tags"></i>Kategori</a></li>
+                <li class="admin-only border-top pt-2 mt-2"><a href="#" class="nav-link" data-page="laporan"><i class="bi bi-file-earmark-bar-graph"></i>Laporan</a></li>
+                <li class="mt-4"><a href="#" class="nav-link text-warning fw-bold" onclick="logout()"><i class="bi bi-box-arrow-right"></i>Logout</a></li>
             </ul>
         </div>
 
         <div class="content-area">
 
             <!-- NAVBAR ATAS + PENCARIAN -->
-            <div class="d-flex justify-content-between align-items-center mb-4 bg-body p-3 rounded shadow-sm">
-                <form class="input-group" style="max-width:360px" onsubmit="search(event)">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 bg-body p-3 rounded shadow-sm">
+                <form class="input-group flex-grow-1" style="max-width:360px;min-width:200px" onsubmit="search(event)">
                     <input id="q" class="form-control" placeholder="Cari kegiatan / lokasi...">
                     <button class="btn btn-outline-secondary" title="Cari"><i class="bi bi-search"></i></button>
                 </form>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 ms-auto">
                     <button id="btn-tema" type="button" class="btn btn-outline-secondary btn-sm" onclick="ubahTema()" title="Terang / Gelap"></button>
                     <span id="role-label" class="badge bg-primary">Admin</span>
-                    <span id="user-name" class="fw-semibold small">Admin Orma</span>
+                    <span id="user-name" class="fw-semibold small text-nowrap">Admin Orma</span>
                     <div id="avatar" class="avatar">A</div>
                 </div>
             </div>
 
-            <!-- DASHBOARD -->
+             <!-- DASHBOARD -->
             <div id="view-dashboard" class="page-view">
                 <h3 class="fw-bold mb-4">Dashboard</h3>
                 <div class="row g-3 mb-4">
@@ -113,7 +120,7 @@
                 </div>
             </div>
 
-            <!-- FORM TAMBAH / EDIT KEGIATAN -->
+             <!-- FORM TAMBAH / EDIT KEGIATAN -->
             <div id="view-form" class="page-view d-none">
                 <h3 class="fw-bold mb-4" id="form-title"></h3>
                 <form class="card p-4 shadow-sm" onsubmit="saveKegiatan(event)">
@@ -141,7 +148,7 @@
                 </form>
             </div>
 
-            <!-- ANGGOTA -->
+             <!-- ANGGOTA -->
             <div id="view-anggota" class="page-view d-none">
                 <h3 class="fw-bold mb-4">Data Anggota</h3>
                 <div class="card p-3 shadow-sm">
@@ -157,20 +164,22 @@
             <div id="view-peserta" class="page-view d-none">
                 <h3 class="fw-bold mb-4">Peserta dan Kehadiran</h3>
                 <div class="card p-3 shadow-sm">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <div class="d-flex align-items-center gap-2">
                             <b>Kegiatan:</b><select id="p-kegiatan" class="form-select w-auto" onchange="renderPeserta()"></select>
                         </div>
-                        <button class="btn btn-primary" onclick="formPeserta()">+ Tambah Peserta</button>
+                        <button class="btn btn-primary text-nowrap" onclick="formPeserta()">+ Tambah Peserta</button>
                     </div>
-                    <table class="table table-bordered align-middle">
-                        <thead><tr><th>NIM</th><th>Nama Anggota</th><th>Jabatan</th><th>No. HP</th><th>Kehadiran</th><th>Aksi</th></tr></thead>
-                        <tbody id="t-peserta"></tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                          <thead><tr><th>NIM</th><th>Nama Anggota</th><th>Jabatan</th><th>No. HP</th><th>Kehadiran</th><th>Aksi</th></tr></thead>
+                          <tbody id="t-peserta"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- KATEGORI -->
+             <!-- KATEGORI -->
             <div id="view-kategori" class="page-view d-none">
                 <h3 class="fw-bold mb-4">Data Kategori</h3>
                 <div class="card p-3 shadow-sm">
@@ -204,7 +213,7 @@
         </div>
     </div>
 
-    <!-- MODAL UMUM (dipakai Anggota, Peserta, Kategori) -->
+     <!-- MODAL UMUM (dipakai Anggota, Peserta, Kategori) -->
     <div class="modal fade" id="modal" tabindex="-1">
         <div class="modal-dialog"><form class="modal-content" id="m-form">
             <div class="modal-header"><h5 class="modal-title fw-bold" id="m-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
