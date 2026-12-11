@@ -287,6 +287,13 @@ function ubahTema() {
 
 /* ---------- Login dan navigasi ---------- */
 
+async function muatKategori() {
+    const respon = await fetch('api/kategori.php');
+    if (respon.ok) {
+        db.kategori = await respon.json();
+    }
+}
+
 async function login(e) {
     e.preventDefault();
 
@@ -318,6 +325,7 @@ async function login(e) {
     ambil('app').classList.remove('d-none');
     ambil('app').classList.add('d-flex');
 
+    await muatKategori();
     tampilSemua();
     show('dashboard');
 }
@@ -507,6 +515,11 @@ function saveKegiatan(e) {
     }
     if (!sudahAda) {
         db.kategori.push(kategori);
+            fetch('api/kategori.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama: kategori })
+        });
     }
 
     const kegiatanBaru = {
