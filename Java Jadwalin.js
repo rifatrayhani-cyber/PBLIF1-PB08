@@ -287,30 +287,32 @@ function ubahTema() {
 
 /* ---------- Login dan navigasi ---------- */
 
-function login(e) {
+async function login(e) {
     e.preventDefault();
-    const username = ambil('username').value.trim().toLowerCase();
-    const benar = (username === 'admin' || username === 'user');
 
-    ambil('login-error').classList.toggle('d-none', benar);
-    if (!benar) {
+    const respon = await fetch('api/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username: ambil('username').value.trim(),
+            password: ambil('password').value
+        })
+    });
+
+    ambil('login-error').classList.toggle('d-none', respon.ok);
+    if (!respon.ok) {
         return;
     }
 
-    role = username;
+    const user = await respon.json();
+    role = user.role;
     // class role-user dipakai CSS untuk menyembunyikan menu admin
     document.body.classList.toggle('role-user', !isAdmin());
 
-    if (isAdmin()) {
-        ambil('role-label').textContent = 'Admin';
-        ambil('role-label').className = 'badge bg-primary';
-        ambil('user-name').textContent = 'Admin Orma';
-    } else {
-        ambil('role-label').textContent = 'User';
-        ambil('role-label').className = 'badge bg-secondary';
-        ambil('user-name').textContent = 'User Mahasiswa';
-    }
-    ambil('avatar').textContent = username[0].toUpperCase();
+    ambil('role-label').textContent = isAdmin() ? 'Admin' : 'User';
+    ambil('role-label').className = isAdmin() ? 'badge bg-primary' : 'badge bg-secondary';
+    ambil('user-name').textContent = user.nama;
+    ambil('avatar').textContent = user.nama[0].toUpperCase();
 
     ambil('page-login').classList.add('d-none');
     ambil('app').classList.remove('d-none');
@@ -320,7 +322,8 @@ function login(e) {
     show('dashboard');
 }
 
-function logout() {
+async function logout() {
+    await fetch('api/logout.php');
     ambil('app').classList.add('d-none');
     ambil('app').classList.remove('d-flex');
     ambil('page-login').classList.remove('d-none');
