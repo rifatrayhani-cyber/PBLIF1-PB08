@@ -326,6 +326,7 @@ async function login(e) {
     ambil('app').classList.add('d-flex');
 
     await muatKategori();
+    await muatKegiatan();
     tampilSemua();
     show('dashboard');
 }
@@ -452,9 +453,7 @@ function resetFilter() {
 }
 
 function setStatus(id, nilai) {
-    const k = cariKegiatan(id);
-    k.status = nilai;
-    simpanData();
+    kirimKegiatan({ aksi: 'status', id: id, status: nilai });
 }
 
 // kolom "kategori baru" hanya muncul kalau opsi tambah kategori dipilih
@@ -494,37 +493,42 @@ function showForm(id) {
     show('form');
 }
 
-function saveKegiatan(e) {
+async function muatKegiatan() {
+    const respon = await fetch('api/kegiatan.php');
+    if (respon.ok) {
+        db.dataKegiatan = await respon.json();
+    }
+}
+
+async function kirimKegiatan(data) {
+    const respon = await fetch('api/kegiatan.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+    if (!respon.ok) {
+        alert('Gagal menyimpan data kegiatan.');
+        return false;
+    }
+    await muatKategori();
+    await muatKegiatan();
+    simpanData();
+    return true;
+}
+
+async function saveKegiatan(e) {
     e.preventDefault();
 
-    // ambil nama kategori (dari dropdown atau dari kolom kategori baru)
     let kategori = ambil('f-kategori').value;
     if (kategori === '__baru') {
         kategori = ambil('f-kategoriBaru').value;
     }
-    kategori = kategori.trim();
 
-    // kalau kategori sudah ada (huruf besar/kecil diabaikan), pakai yang lama
-    const daftar = ambilKategori();
-    let sudahAda = false;
-    for (let i = 0; i < daftar.length; i++) {
-        if (daftar[i].toLowerCase() === kategori.toLowerCase()) {
-            kategori = daftar[i];
-            sudahAda = true;
-        }
-    }
-    if (!sudahAda) {
-        db.kategori.push(kategori);
-            fetch('api/kategori.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nama: kategori })
-        });
-    }
-
-    const kegiatanBaru = {
+    const berhasil = await kirimKegiatan({
+        aksi: 'simpan',
+        id: Number(ambil('f-id').value),
         nama: ambil('f-nama').value.trim(),
-        kategori: kategori,
+        kategori: kategori.trim(),
         tanggal: ambil('f-tanggal').value,
         jam: ambil('f-jam').value,
         lokasi: ambil('f-lokasi').value.trim(),
@@ -533,45 +537,17 @@ function saveKegiatan(e) {
         picSosmed: ambil('f-picSosmed').value.trim(),
         status: ambil('f-status').value,
         deskripsi: ambil('f-deskripsi').value.trim()
-    };
+    });
 
-    const id = Number(ambil('f-id').value);
-    if (id) {
-        // edit: timpa data lama dengan data baru
-        const lama = cariKegiatan(id);
-        Object.assign(lama, kegiatanBaru);
-    } else {
-        // tambah: id dibuat dari waktu supaya tidak kembar
-        kegiatanBaru.id = Date.now();
-        db.dataKegiatan.push(kegiatanBaru);
+    if (berhasil) {
+        show('kegiatan');
     }
-
-    simpanData();
-    show('kegiatan');
 }
 
 function hapusKegiatan(id) {
-    if (!confirm('Hapus kegiatan ini beserta daftar pesertanya?')) {
-        return;
+    if (confirm('Hapus kegiatan ini beserta daftar pesertanya?')) {
+        kirimKegiatan({ aksi: 'hapus', id: id });
     }
-    const kegiatanSisa = [];
-    for (let i = 0; i < db.dataKegiatan.length; i++) {
-        if (db.dataKegiatan[i].id !== id) {
-            kegiatanSisa.push(db.dataKegiatan[i]);
-        }
-    }
-    db.dataKegiatan = kegiatanSisa;
-
-    // peserta kegiatan ini juga ikut dihapus
-    const pesertaSisa = [];
-    for (let i = 0; i < db.peserta.length; i++) {
-        if (db.peserta[i].kegiatanId !== id) {
-            pesertaSisa.push(db.peserta[i]);
-        }
-    }
-    db.peserta = pesertaSisa;
-
-    simpanData();
 }
 
 function lihatKategori(nomor) {
