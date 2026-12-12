@@ -327,6 +327,7 @@ async function login(e) {
 
     await muatKategori();
     await muatKegiatan();
+    await muatAnggota();
     tampilSemua();
     show('dashboard');
 }
@@ -585,6 +586,50 @@ function buatSelect(id, label, isiOpsi) {
 
 /* ---------- Anggota ---------- */
 
+async function muatAnggota() {
+    const respon = await fetch('api/anggota.php');
+    if (respon.ok) {
+        db.anggota = await respon.json();
+    }
+}
+
+async function kirimAnggota(data) {
+    const respon = await fetch('api/anggota.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+    if (respon.status === 409) {
+        alert('NIM sudah terdaftar.');
+        return false;
+    }
+    if (!respon.ok) {
+        alert('Gagal menyimpan data anggota.');
+        return false;
+    }
+
+    // data peserta di browser disesuaikan dulu (nanti pindah ke database)
+    if (data.aksi === 'hapus') {
+        const sisa = [];
+        for (let i = 0; i < db.peserta.length; i++) {
+            if (db.peserta[i].nim !== data.nim) {
+                sisa.push(db.peserta[i]);
+            }
+        }
+        db.peserta = sisa;
+    } else if (data.nimLama && data.nimLama !== data.nim) {
+        for (let i = 0; i < db.peserta.length; i++) {
+            if (db.peserta[i].nim === data.nimLama) {
+                db.peserta[i].nim = data.nim;
+            }
+        }
+    }
+
+    db.anggota = await respon.json();
+    simpanData();
+    return true;
+}
+
 // ada nimLama = edit, kosong = tambah baru
 function formAnggota(nimLama) {
     let a = cariAnggota(nimLama);
@@ -604,6 +649,8 @@ function formAnggota(nimLama) {
 
     bukaModal(judul, isiForm, function () {
         const baru = {
+            aksi: 'simpan',
+            nimLama: nimLama || '',
             nim: ambil('m-nim').value.trim(),
             nama: ambil('m-nama').value.trim(),
             jabatan: ambil('m-jabatan').value,
@@ -616,45 +663,15 @@ function formAnggota(nimLama) {
             return false;
         }
 
-        if (nimLama) {
-            const lama = cariAnggota(nimLama);
-            Object.assign(lama, baru);
-            // NIM di data peserta ikut berubah
-            for (let i = 0; i < db.peserta.length; i++) {
-                if (db.peserta[i].nim === nimLama) {
-                    db.peserta[i].nim = baru.nim;
-                }
-            }
-        } else {
-            db.anggota.push(baru);
-        }
-        simpanData();
+        kirimAnggota(baru);
     });
 }
 
 function hapusAnggota(nim) {
-    if (!confirm('Hapus anggota ini beserta data kepesertaannya?')) {
-        return;
+    if (confirm('Hapus anggota ini beserta data kepesertaannya?')) {
+        kirimAnggota({ aksi: 'hapus', nim: nim });
     }
-    const anggotaSisa = [];
-    for (let i = 0; i < db.anggota.length; i++) {
-        if (db.anggota[i].nim !== nim) {
-            anggotaSisa.push(db.anggota[i]);
-        }
-    }
-    db.anggota = anggotaSisa;
-
-    const pesertaSisa = [];
-    for (let i = 0; i < db.peserta.length; i++) {
-        if (db.peserta[i].nim !== nim) {
-            pesertaSisa.push(db.peserta[i]);
-        }
-    }
-    db.peserta = pesertaSisa;
-
-    simpanData();
 }
-
 
 /* ---------- Peserta dan kehadiran ---------- */
 
