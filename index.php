@@ -35,15 +35,31 @@ if (isset($_SESSION['user_id'])) {
                 </div>
                 <p class="lead text-white login-desc">Kelola agenda, peserta, dan kehadiran kegiatan organisasi mahasiswa dalam satu tempat.</p>
             </div>
-            <div class="col-md-6 login-right">
-                <h4 class="fw-bold mb-2">Masuk</h4>
-                <p class="text-muted small mb-4">Masuk sebagai admin atau user</p>
-                <form onsubmit="login(event)">
-                    <input id="username" class="form-control mb-3" placeholder="Ketik 'admin' atau 'user'" required>
-                    <input id="password" type="password" class="form-control mb-3" placeholder="Password" required>
-                    <button class="btn btn-primary w-100 fw-semibold">Masuk</button>
-                    <div id="login-error" class="text-danger small mt-2 d-none">Username atau password salah.</div>
-                </form>
+                        <div class="col-md-6 login-right">
+                <div id="form-login">
+                    <h4 class="fw-bold mb-2">Masuk</h4>
+                    <p class="text-muted small mb-4">Masuk ke akun Jadwalin</p>
+                    <form onsubmit="login(event)">
+                        <input id="username" class="form-control mb-3" placeholder="Username" required>
+                        <input id="password" type="password" class="form-control mb-3" placeholder="Password" required>
+                        <button class="btn btn-primary w-100 fw-semibold">Masuk</button>
+                        <div id="login-error" class="text-danger small mt-2 d-none">Username atau password salah.</div>
+                    </form>
+                    <p class="small text-center mt-3 mb-0">Belum punya akun? <a href="#" onclick="tukarForm('daftar');return false">Daftar</a></p>
+                </div>
+                <div id="form-daftar" class="d-none">
+                    <h4 class="fw-bold mb-2">Daftar</h4>
+                    <p class="text-muted small mb-4">Buat akun baru</p>
+                    <form onsubmit="daftar(event)">
+                        <input id="daftar-nama" class="form-control mb-3" placeholder="Nama lengkap" maxlength="100" required>
+                        <input id="daftar-username" class="form-control mb-3" placeholder="Username (huruf, angka, _)" pattern="[A-Za-z0-9_]{3,30}" title="3-30 karakter: huruf, angka, atau _" required>
+                        <input id="daftar-password" type="password" class="form-control mb-3" placeholder="Password (minimal 6 karakter)" minlength="6" maxlength="72" required>
+                        <input id="daftar-password2" type="password" class="form-control mb-3" placeholder="Ulangi password" required>
+                        <button class="btn btn-primary w-100 fw-semibold">Daftar</button>
+                        <div id="daftar-error" class="text-danger small mt-2 d-none"></div>
+                    </form>
+                    <p class="small text-center mt-3 mb-0">Sudah punya akun? <a href="#" onclick="tukarForm('login');return false">Masuk</a></p>
+                </div>
             </div>
         </div></div>
     </div>

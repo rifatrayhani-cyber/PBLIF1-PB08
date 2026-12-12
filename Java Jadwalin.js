@@ -291,6 +291,42 @@ async function muatKategori() {
     }
 }
 
+function tukarForm(mode) {
+    ambil('form-login').classList.toggle('d-none', mode === 'daftar');
+    ambil('form-daftar').classList.toggle('d-none', mode !== 'daftar');
+}
+
+async function daftar(e) {
+    e.preventDefault();
+    const pesan = ambil('daftar-error');
+    pesan.classList.add('d-none');
+
+    if (ambil('daftar-password').value !== ambil('daftar-password2').value) {
+        pesan.textContent = 'Konfirmasi password tidak sama.';
+        pesan.classList.remove('d-none');
+        return;
+    }
+
+    const respon = await fetch('api/register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            nama: ambil('daftar-nama').value.trim(),
+            username: ambil('daftar-username').value.trim(),
+            password: ambil('daftar-password').value
+        })
+    });
+
+    if (!respon.ok) {
+        const hasil = await respon.json().catch(function () { return {}; });
+        pesan.textContent = hasil.pesan || 'Pendaftaran gagal.';
+        pesan.classList.remove('d-none');
+        return;
+    }
+
+    await bukaAplikasi(await respon.json());
+}
+
 async function login(e) {
     e.preventDefault();
 
