@@ -311,7 +311,11 @@ async function login(e) {
         return;
     }
 
-    const user = await respon.json();
+    await bukaAplikasi(await respon.json());
+}
+
+// dipakai saat login dan saat halaman dibuka ulang (session masih aktif)
+async function bukaAplikasi(user) {
     role = user.role;
     // class role-user dipakai CSS untuk menyembunyikan menu admin
     document.body.classList.toggle('role-user', !isAdmin());
@@ -331,6 +335,13 @@ async function login(e) {
     await muatPeserta();
     tampilSemua();
     show('dashboard');
+}
+
+async function cekSesi() {
+    const respon = await fetch('api/sesi.php');
+    if (respon.ok) {
+        await bukaAplikasi(await respon.json());
+    }
 }
 
 async function logout() {
@@ -847,3 +858,4 @@ if (!db.kategori) db.kategori = ['Lomba', 'Workshop', 'Pengaderan', 'Event Besar
 // tema sudah dipasang di <head>, di sini tinggal mengatur ikon tombolnya
 setTema(document.documentElement.getAttribute('data-bs-theme'));
 tampilSemua();
+cekSesi();

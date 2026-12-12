@@ -1,3 +1,14 @@
+<?php
+session_start();
+require 'api/koneksi.php';
+
+$user = null;
+if (isset($_SESSION['user_id'])) {
+    $q = $pdo->prepare('SELECT nama, role FROM users WHERE id = ?');
+    $q->execute([$_SESSION['user_id']]);
+    $user = $q->fetch() ?: null;
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,10 +22,10 @@
     <!-- Biar tidak shutter -->
     <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));</script>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 <?= ($user['role'] ?? '') === 'user' ? 'role-user' : '' ?>">
 
     <!-- LOGIN -->
-    <div id="page-login" class="container my-auto">
+   <div id="page-login" class="container my-auto">
         <button id="btn-tema-login" type="button" class="btn btn-outline-secondary btn-sm btn-tema-login" onclick="ubahTema()" title="Terang / Gelap"></button>
         <div class="card login-card border-0"><div class="row g-0">
             <div class="col-md-6 login-left d-flex flex-column justify-content-center">
@@ -39,7 +50,7 @@
 
     
   <!-- APLIKASI -->
-    <div id="app" class="main-wrapper d-none flex-grow-1">
+    <div id="app" class="main-wrapper flex-grow-1 <?= $user ? 'd-flex' : 'd-none' ?>">
 
         <div class="sidebar p-3 text-white">
             <h4 class="fw-bold px-3 py-2 border-bottom border-secondary mb-2 mb-lg-4 d-flex justify-content-between align-items-center">
@@ -69,9 +80,9 @@
                 </form>
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     <button id="btn-tema" type="button" class="btn btn-outline-secondary btn-sm" onclick="ubahTema()" title="Terang / Gelap"></button>
-                    <span id="role-label" class="badge bg-primary">Admin</span>
-                    <span id="user-name" class="fw-semibold small text-nowrap">Admin Orma</span>
-                    <div id="avatar" class="avatar">A</div>
+                    <span id="role-label" class="badge <?= ($user['role'] ?? 'admin') === 'user' ? 'bg-secondary' : 'bg-primary' ?>"><?= ($user['role'] ?? 'admin') === 'user' ? 'User' : 'Admin' ?></span>
+                    <span id="user-name" class="fw-semibold small text-nowrap"><?= htmlspecialchars($user['nama'] ?? '') ?></span>
+                    <div id="avatar" class="avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr($user['nama'] ?? '', 0, 1))) ?></div>
                 </div>
             </div>
 
