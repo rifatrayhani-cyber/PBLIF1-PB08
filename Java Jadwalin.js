@@ -328,6 +328,7 @@ async function login(e) {
     await muatKategori();
     await muatKegiatan();
     await muatAnggota();
+    await muatPeserta();
     tampilSemua();
     show('dashboard');
 }
@@ -513,6 +514,7 @@ async function kirimKegiatan(data) {
     }
     await muatKategori();
     await muatKegiatan();
+    await muatPeserta();
     simpanData();
     return true;
 }
@@ -608,22 +610,7 @@ async function kirimAnggota(data) {
         return false;
     }
 
-    // data peserta di browser disesuaikan dulu (nanti pindah ke database)
-    if (data.aksi === 'hapus') {
-        const sisa = [];
-        for (let i = 0; i < db.peserta.length; i++) {
-            if (db.peserta[i].nim !== data.nim) {
-                sisa.push(db.peserta[i]);
-            }
-        }
-        db.peserta = sisa;
-    } else if (data.nimLama && data.nimLama !== data.nim) {
-        for (let i = 0; i < db.peserta.length; i++) {
-            if (db.peserta[i].nim === data.nimLama) {
-                db.peserta[i].nim = data.nim;
-            }
-        }
-    }
+    await muatPeserta();
 
     db.anggota = await respon.json();
     simpanData();
@@ -711,26 +698,34 @@ function renderPeserta() {
     }
     isiTabel('t-peserta', html, 6);
 }
+async function muatPeserta() {
+    const respon = await fetch('api/peserta.php');
+    if (respon.ok) {
+        db.peserta = await respon.json();
+    }
+}
+
+async function kirimPeserta(data) {
+    const respon = await fetch('api/peserta.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+    if (!respon.ok) {
+        alert('Gagal menyimpan data peserta.');
+        return false;
+    }
+    db.peserta = await respon.json();
+    simpanData();
+    return true;
+}
 
 function setHadir(nim, nilai) {
-    for (let i = 0; i < db.peserta.length; i++) {
-        if (db.peserta[i].kegiatanId === idKegiatanDipilih() && db.peserta[i].nim === nim) {
-            db.peserta[i].kehadiran = nilai;
-        }
-    }
-    simpanData();
+    kirimPeserta({ aksi: 'hadir', kegiatanId: idKegiatanDipilih(), nim: nim, kehadiran: nilai });
 }
 
 function hapusPeserta(nim) {
-    const sisa = [];
-    for (let i = 0; i < db.peserta.length; i++) {
-        const p = db.peserta[i];
-        if (!(p.kegiatanId === idKegiatanDipilih() && p.nim === nim)) {
-            sisa.push(p);
-        }
-    }
-    db.peserta = sisa;
-    simpanData();
+    kirimPeserta({ aksi: 'hapus', kegiatanId: idKegiatanDipilih(), nim: nim });
 }
 
 function formPeserta() {
@@ -760,16 +755,14 @@ function formPeserta() {
         + buatSelect('m-hadir', 'Kehadiran', buatOpsi(Object.keys(WARNA_HADIR), 'Belum'));
 
     bukaModal('Tambah Peserta', isiForm, function () {
-        db.peserta.push({
+        kirimPeserta({
+            aksi: 'tambah',
             kegiatanId: idKegiatanDipilih(),
             nim: ambil('m-nim').value,
             kehadiran: ambil('m-hadir').value
         });
-        simpanData();
     });
 }
-
-
 /* ---------- Laporan dan export ---------- */
 
 // kegiatan yang lolos filter di halaman laporan
