@@ -1,5 +1,3 @@
-const KUNCI = 'jadwalin-db-v3';
-
 // warna badge Bootstrap untuk tiap status
 const WARNA_STATUS = { Direncanakan: 'danger', Dijalankan: 'success', Pending: 'warning' };
 const WARNA_HADIR = { Hadir: 'success', Izin: 'info', 'Tidak Hadir': 'danger', Belum: 'warning' };
@@ -169,7 +167,6 @@ function cariAnggota(nim) {
 /* ---------- Simpan dan tampilkan data ---------- */
 
 function simpanData() {
-    localStorage.setItem(KUNCI, JSON.stringify(db));
     tampilSemua();
 }
 
@@ -843,13 +840,10 @@ function exportPDF() {
 
 modalForm = new bootstrap.Modal(ambil('modal'));
 
-// ambil data yang tersimpan di localStorage (kalau ada)
-const dataTersimpan = localStorage.getItem(KUNCI);
-if (dataTersimpan) {
-    db = JSON.parse(dataTersimpan);
-}
+// buang sisa data lama di browser (sekarang data ada di database)
+localStorage.removeItem('jadwalin-db-v3');
 
-// jaga-jaga kalau data lama belum lengkap
+// jaga-jaga kalau data belum lengkap
 if (!db.dataKegiatan) db.dataKegiatan = [];
 if (!db.anggota) db.anggota = [];
 if (!db.peserta) db.peserta = [];
