@@ -17,7 +17,7 @@ if (isset($_SESSION['user_id'])) {
     <title>Jadwalin - Agenda Kegiatan Organisasi Mahasiswa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="CSS Jadwalin.css">
+    <link rel="stylesheet" href="CSS Jadwalin.css?v=2">
 
     <!-- Biar tidak shutter -->
     <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));</script>
@@ -222,7 +222,7 @@ if (isset($_SESSION['user_id'])) {
             <div id="view-profil" class="page-view d-none">
                 <h3 class="fw-bold mb-4">Profil Saya</h3>
                 <div class="row g-4">
-                                        <div class="col-lg-7">
+                    <div class="col-lg-7 user-only">
                         <div class="card p-4 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h5 class="fw-bold m-0">Biodata</h5>

@@ -37,7 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $d = json_decode(file_get_contents('php://input'), true);
     $aksi = $d['aksi'] ?? '';
 
-    if ($aksi === 'biodata') {
+        if ($aksi === 'biodata') {
+        if ($_SESSION['role'] === 'admin') {
+            gagal(403, 'Admin tidak memiliki biodata.');
+        }
         $nama = trim($d['nama'] ?? '');
         $nim = kosongJadiNull($d['nim'] ?? '');
         $prodi = kosongJadiNull($d['prodi'] ?? '');

@@ -187,3 +187,8 @@ body.role-user .admin-only {
     width: 1.6rem;       /* lebar tetap supaya tulisan sejajar rapi */
     pointer-events: none; /* klik di ikon tetap dianggap klik di menu */
 }
+
+/* admin tidak punya biodata */
+body:not(.role-user) .user-only {
+    display: none !important;
+}
