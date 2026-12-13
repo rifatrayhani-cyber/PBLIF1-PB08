@@ -1,5 +1,5 @@
 // warna badge Bootstrap untuk tiap status
-const WARNA_STATUS = { Direncanakan: 'danger', Dijalankan: 'success', Pending: 'warning' };
+const WARNA_STATUS = { Direncanakan: 'info', Berlangsung: 'success', Selesai: 'secondary', Batal: 'danger' };
 const WARNA_HADIR = { Hadir: 'success', Izin: 'info', 'Tidak Hadir': 'danger', Belum: 'warning' };
 const DAFTAR_JABATAN = ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Anggota'];
 const JUDUL_LAPORAN = ['No', 'Nama Kegiatan', 'Tanggal', 'Lokasi', 'Kategori', 'Status', 'PIC'];
@@ -200,7 +200,7 @@ function tampilDashboard() {
     // hitung kegiatan yang sedang dijalankan
     let jumlahJalan = 0;
     for (let i = 0; i < semua.length; i++) {
-        if (semua[i].status === 'Dijalankan') {
+        if (semua[i].status === 'Berlangsung') {
             jumlahJalan++;
         }
     }

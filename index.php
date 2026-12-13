@@ -109,7 +109,7 @@ if (isset($_SESSION['user_id'])) {
                 <div class="row g-3 mb-4">
                     <div class="col-md-4"><div class="card p-3 shadow-sm"><span class="text-muted small">Total Kegiatan</span><h2 class="fw-bold m-0" id="d-kegiatan">0</h2></div></div>
                     <div class="col-md-4"><div class="card p-3 shadow-sm"><span class="text-muted small">Peserta Terdaftar</span><h2 class="fw-bold m-0" id="d-peserta">0</h2></div></div>
-                    <div class="col-md-4"><div class="card p-3 shadow-sm"><span class="text-muted small">Kegiatan Dijalankan</span><h2 class="fw-bold m-0" id="d-jalan">0</h2></div></div>
+                    <div class="col-md-4"><div class="card p-3 shadow-sm"><span class="text-muted small">Kegiatan Berlangsung</span><h2 class="fw-bold m-0" id="d-jalan">0</h2></div></div>
                 </div>
                 <div class="row g-3">
                     <div class="col-md-8"><div class="card p-3 shadow-sm">
@@ -353,6 +353,6 @@ if (isset($_SESSION['user_id'])) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="Java Jadwalin.js"></script>
+    <script src="Java Jadwalin.js?v=3"></script>
 </body>
 </html>
