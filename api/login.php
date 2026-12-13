@@ -17,4 +17,4 @@ if (!$user || !password_verify($input['password'] ?? '', $user['password'])) {
 session_regenerate_id(true);
 $_SESSION['user_id'] = $user['id'];
 $_SESSION['role'] = $user['role'];
-echo json_encode(['nama' => $user['nama'], 'role' => $user['role']]);
+echo json_encode(['username' => $user['username'], 'nama' => $user['nama'], 'role' => $user['role']]);

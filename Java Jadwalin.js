@@ -291,6 +291,136 @@ async function muatKategori() {
     }
 }
 
+function pesanProfil(id, teks, sukses) {
+    const el = ambil(id);
+    el.textContent = teks;
+    el.className = 'small mt-2 ' + (sukses ? 'text-success' : 'text-danger');
+}
+
+async function kirimProfil(data) {
+    const respon = await fetch('api/profil.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+    const hasil = await respon.json().catch(function () { return {}; });
+    return { ok: respon.ok, hasil: hasil };
+}
+
+let profilTersimpan = {};
+
+// isi tampilan dan form dengan data profil dari server, dan segarkan username di pojok kanan atas
+function isiProfil(p) {
+    profilTersimpan = p;
+
+    ambil('t-nama').textContent = p.nama || '-';
+    ambil('t-nim').textContent = p.nim || '-';
+    ambil('t-prodi').textContent = p.prodi || '-';
+    ambil('t-hp').textContent = p.noHp || '-';
+    ambil('t-email').textContent = p.email || '-';
+    ambil('t-instagram').textContent = p.instagram ? '@' + p.instagram : '-';
+
+    ambil('p-nama').value = p.nama || '';
+    ambil('p-nim').value = p.nim || '';
+    ambil('p-prodi').value = p.prodi || '';
+    ambil('p-hp').value = p.noHp || '';
+    ambil('p-email').value = p.email || '';
+    ambil('p-instagram').value = p.instagram || '';
+    ambil('p-username').value = p.username || '';
+
+    ambil('user-name').textContent = p.username;
+    ambil('avatar').textContent = p.username[0].toUpperCase();
+}
+
+// true = tampilkan form edit, false = tampilkan biodata biasa
+function modeBiodata(edit) {
+    ambil('biodata-tampil').classList.toggle('d-none', edit);
+    ambil('biodata-form').classList.toggle('d-none', !edit);
+    ambil('btn-edit-biodata').classList.toggle('d-none', edit);
+    if (edit) {
+        ambil('pesan-biodata').textContent = '';
+    }
+}
+
+// batal edit: isi form dikembalikan ke data yang tersimpan
+function batalBiodata() {
+    isiProfil(profilTersimpan);
+    modeBiodata(false);
+}
+
+async function muatProfil() {
+    modeBiodata(false);
+    ['pesan-biodata', 'pesan-username', 'pesan-password'].forEach(function (id) {
+        ambil(id).textContent = '';
+    });
+    ambil('p-username-pw').value = '';
+    ambil('p-pw-lama').value = '';
+    ambil('p-pw-baru').value = '';
+    ambil('p-pw-baru2').value = '';
+
+    const respon = await fetch('api/profil.php');
+    if (respon.ok) {
+        isiProfil(await respon.json());
+    }
+}
+
+async function simpanBiodata(e) {
+    e.preventDefault();
+    const hasil = await kirimProfil({
+        aksi: 'biodata',
+        nama: ambil('p-nama').value,
+        nim: ambil('p-nim').value,
+        prodi: ambil('p-prodi').value,
+        noHp: ambil('p-hp').value,
+        email: ambil('p-email').value,
+        instagram: ambil('p-instagram').value
+    });
+    if (hasil.ok) {
+        isiProfil(hasil.hasil);
+        modeBiodata(false);
+        pesanProfil('pesan-biodata', 'Biodata berhasil disimpan.', true);
+    } else {
+        pesanProfil('pesan-biodata', hasil.hasil.pesan || 'Gagal menyimpan.', false);
+    }
+}
+
+async function gantiUsername(e) {
+    e.preventDefault();
+    const hasil = await kirimProfil({
+        aksi: 'username',
+        username: ambil('p-username').value,
+        password: ambil('p-username-pw').value
+    });
+    ambil('p-username-pw').value = '';
+    if (hasil.ok) {
+        isiProfil(hasil.hasil);
+        pesanProfil('pesan-username', 'Username berhasil diganti.', true);
+    } else {
+        pesanProfil('pesan-username', hasil.hasil.pesan || 'Gagal mengganti username.', false);
+    }
+}
+
+async function gantiPassword(e) {
+    e.preventDefault();
+    if (ambil('p-pw-baru').value !== ambil('p-pw-baru2').value) {
+        pesanProfil('pesan-password', 'Konfirmasi password tidak sama.', false);
+        return;
+    }
+    const hasil = await kirimProfil({
+        aksi: 'password',
+        passwordLama: ambil('p-pw-lama').value,
+        passwordBaru: ambil('p-pw-baru').value
+    });
+    ambil('p-pw-lama').value = '';
+    ambil('p-pw-baru').value = '';
+    ambil('p-pw-baru2').value = '';
+    if (hasil.ok) {
+        pesanProfil('pesan-password', 'Password berhasil diganti.', true);
+    } else {
+        pesanProfil('pesan-password', hasil.hasil.pesan || 'Gagal mengganti password.', false);
+    }
+}
+
 function tukarForm(mode) {
     ambil('form-login').classList.toggle('d-none', mode === 'daftar');
     ambil('form-daftar').classList.toggle('d-none', mode !== 'daftar');
@@ -355,8 +485,8 @@ async function bukaAplikasi(user) {
 
     ambil('role-label').textContent = isAdmin() ? 'Admin' : 'User';
     ambil('role-label').className = isAdmin() ? 'badge bg-primary' : 'badge bg-secondary';
-    ambil('user-name').textContent = user.nama;
-    ambil('avatar').textContent = user.nama[0].toUpperCase();
+    ambil('user-name').textContent = user.username;
+    ambil('avatar').textContent = user.username[0].toUpperCase();
 
     ambil('page-login').classList.add('d-none');
     ambil('app').classList.remove('d-none');
@@ -364,7 +494,9 @@ async function bukaAplikasi(user) {
 
     await muatKategori();
     await muatKegiatan();
-    await muatAnggota();
+    if (isAdmin()) {
+        await muatAnggota();
+    }
     await muatPeserta();
     tampilSemua();
     show('dashboard');
@@ -379,18 +511,20 @@ async function cekSesi() {
 
 async function logout() {
     await fetch('api/logout.php');
-    ambil('app').classList.add('d-none');
-    ambil('app').classList.remove('d-flex');
-    ambil('page-login').classList.remove('d-none');
-    ambil('password').value = '';
+    location.reload();
 }
-
+    
 // menampilkan satu halaman dan menyembunyikan yang lain
 function show(halaman) {
     // user biasa tidak boleh membuka halaman admin
     const halamanAdmin = ['anggota', 'peserta', 'kategori', 'laporan'];
     if (!isAdmin() && halamanAdmin.includes(halaman)) {
         halaman = 'dashboard';
+    }
+
+    // data profil diambil dari server setiap halaman Profil dibuka
+    if (halaman === 'profil') {
+        muatProfil();
     }
 
     const semuaHalaman = document.querySelectorAll('.page-view');
@@ -633,6 +767,9 @@ function buatSelect(id, label, isiOpsi) {
 /* ---------- Anggota ---------- */
 
 async function muatAnggota() {
+    if (!isAdmin()) {
+        return;
+    }
     const respon = await fetch('api/anggota.php');
     if (respon.ok) {
         db.anggota = await respon.json();

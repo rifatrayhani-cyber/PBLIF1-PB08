@@ -3,8 +3,18 @@ session_start();
 require 'koneksi.php';
 header('Content-Type: application/json');
 
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-    http_response_code(403);
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    exit;
+}
+
+// user biasa: daftar kosong untuk membaca, ditolak untuk mengubah
+if ($_SESSION['role'] !== 'admin') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        http_response_code(403);
+    } else {
+        echo '[]';
+    }
     exit;
 }
 

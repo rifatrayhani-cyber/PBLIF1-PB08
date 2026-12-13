@@ -4,7 +4,7 @@ require 'api/koneksi.php';
 
 $user = null;
 if (isset($_SESSION['user_id'])) {
-    $q = $pdo->prepare('SELECT nama, role FROM users WHERE id = ?');
+    $q = $pdo->prepare('SELECT username, nama, role FROM users WHERE id = ?');
     $q->execute([$_SESSION['user_id']]);
     $user = $q->fetch() ?: null;
 }
@@ -25,7 +25,7 @@ if (isset($_SESSION['user_id'])) {
 <body class="d-flex flex-column min-vh-100 <?= ($user['role'] ?? '') === 'user' ? 'role-user' : '' ?>">
 
     <!-- LOGIN -->
-   <div id="page-login" class="container my-auto">
+        <div id="page-login" class="container my-auto <?= $user ? 'd-none' : '' ?>">
         <button id="btn-tema-login" type="button" class="btn btn-outline-secondary btn-sm btn-tema-login" onclick="ubahTema()" title="Terang / Gelap"></button>
         <div class="card login-card border-0"><div class="row g-0">
             <div class="col-md-6 login-left d-flex flex-column justify-content-center">
@@ -82,6 +82,7 @@ if (isset($_SESSION['user_id'])) {
                 <li class="admin-only"><a href="#" class="nav-link" data-page="peserta"><i class="bi bi-person-check"></i>Peserta</a></li>
                 <li class="admin-only"><a href="#" class="nav-link" data-page="kategori"><i class="bi bi-tags"></i>Kategori</a></li>
                 <li class="admin-only border-top pt-2 mt-2"><a href="#" class="nav-link" data-page="laporan"><i class="bi bi-file-earmark-bar-graph"></i>Laporan</a></li>
+                <li class="border-top pt-2 mt-2"><a href="#" class="nav-link" data-page="profil"><i class="bi bi-person-circle"></i>Profil</a></li>
                 <li class="mt-4"><a href="#" class="nav-link text-warning fw-bold" onclick="logout()"><i class="bi bi-box-arrow-right"></i>Logout</a></li>
             </ul>
         </div>
@@ -97,8 +98,8 @@ if (isset($_SESSION['user_id'])) {
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     <button id="btn-tema" type="button" class="btn btn-outline-secondary btn-sm" onclick="ubahTema()" title="Terang / Gelap"></button>
                     <span id="role-label" class="badge <?= ($user['role'] ?? 'admin') === 'user' ? 'bg-secondary' : 'bg-primary' ?>"><?= ($user['role'] ?? 'admin') === 'user' ? 'User' : 'Admin' ?></span>
-                    <span id="user-name" class="fw-semibold small text-nowrap"><?= htmlspecialchars($user['nama'] ?? '') ?></span>
-                    <div id="avatar" class="avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr($user['nama'] ?? '', 0, 1))) ?></div>
+                    <span id="user-name" role="button" onclick="show('profil')" class="fw-semibold small text-nowrap"><?= htmlspecialchars($user['username'] ?? '') ?></span>
+                    <div id="avatar" role="button" onclick="show('profil')" class="avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr($user['username'] ?? '', 0, 1))) ?></div>
                 </div>
             </div>
 
@@ -214,6 +215,100 @@ if (isset($_SESSION['user_id'])) {
                         <thead><tr><th>Kategori</th><th>Jumlah Kegiatan</th><th>Aksi</th></tr></thead>
                         <tbody id="t-kategori"></tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- PROFIL -->
+            <div id="view-profil" class="page-view d-none">
+                <h3 class="fw-bold mb-4">Profil Saya</h3>
+                <div class="row g-4">
+                                        <div class="col-lg-7">
+                        <div class="card p-4 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold m-0">Biodata</h5>
+                                <button id="btn-edit-biodata" type="button" class="btn btn-outline-primary btn-sm" onclick="modeBiodata(true)"><i class="bi bi-pencil me-1"></i>Edit</button>
+                            </div>
+
+                            <!-- tampilan biasa -->
+                            <dl id="biodata-tampil" class="row mb-0">
+                                <dt class="col-sm-4 text-muted fw-normal">Nama lengkap</dt>
+                                <dd class="col-sm-8" id="t-nama">-</dd>
+                                <dt class="col-sm-4 text-muted fw-normal">NIM</dt>
+                                <dd class="col-sm-8" id="t-nim">-</dd>
+                                <dt class="col-sm-4 text-muted fw-normal">Program studi</dt>
+                                <dd class="col-sm-8" id="t-prodi">-</dd>
+                                <dt class="col-sm-4 text-muted fw-normal">No. HP</dt>
+                                <dd class="col-sm-8" id="t-hp">-</dd>
+                                <dt class="col-sm-4 text-muted fw-normal">Email</dt>
+                                <dd class="col-sm-8" id="t-email">-</dd>
+                                <dt class="col-sm-4 text-muted fw-normal">Instagram</dt>
+                                <dd class="col-sm-8 mb-0" id="t-instagram">-</dd>
+                            </dl>
+
+                            <!-- form edit -->
+                            <form id="biodata-form" class="d-none" onsubmit="simpanBiodata(event)">
+                                <label class="form-label small">Nama lengkap</label>
+                                <input id="p-nama" class="form-control mb-3" maxlength="100" required>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label small">NIM</label>
+                                        <input id="p-nim" class="form-control mb-3" maxlength="20" pattern="[0-9]*" title="Hanya angka">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Program studi</label>
+                                        <input id="p-prodi" class="form-control mb-3" maxlength="100">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">No. HP</label>
+                                        <input id="p-hp" class="form-control mb-3" maxlength="20">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Email</label>
+                                        <input id="p-email" type="email" class="form-control mb-3" maxlength="100">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Instagram</label>
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text">@</span>
+                                            <input id="p-instagram" class="form-control" maxlength="31" placeholder="username">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary">Simpan</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="batalBiodata()">Batal</button>
+                            </form>
+
+                            <div id="pesan-biodata" class="small mt-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <h5 class="fw-bold mb-3">Ganti Username</h5>
+                            <form onsubmit="gantiUsername(event)">
+                                <label class="form-label small">Username</label>
+                                <input id="p-username" class="form-control mb-3" pattern="[A-Za-z0-9_]{3,30}" title="3-30 karakter: huruf, angka, atau _" required>
+                                <label class="form-label small">Password saat ini</label>
+                                <input id="p-username-pw" type="password" class="form-control mb-3" required>
+                                <button class="btn btn-primary">Ganti username</button>
+                                <div id="pesan-username" class="small mt-2"></div>
+                            </form>
+                        </div>
+
+                        <div class="card p-4 shadow-sm">
+                            <h5 class="fw-bold mb-3">Ganti Password</h5>
+                            <form onsubmit="gantiPassword(event)">
+                                <label class="form-label small">Password saat ini</label>
+                                <input id="p-pw-lama" type="password" class="form-control mb-3" required>
+                                <label class="form-label small">Password baru (minimal 6 karakter)</label>
+                                <input id="p-pw-baru" type="password" class="form-control mb-3" minlength="6" maxlength="72" required>
+                                <label class="form-label small">Ulangi password baru</label>
+                                <input id="p-pw-baru2" type="password" class="form-control mb-3" required>
+                                <button class="btn btn-primary">Ganti password</button>
+                                <div id="pesan-password" class="small mt-2"></div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
 

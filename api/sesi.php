@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$q = $pdo->prepare('SELECT nama, role FROM users WHERE id = ?');
+$q = $pdo->prepare('SELECT username, nama, role FROM users WHERE id = ?');
 $q->execute([$_SESSION['user_id']]);
 $user = $q->fetch();
 
@@ -17,4 +17,6 @@ if (!$user) {
     exit;
 }
 
+$_SESSION['role'] = $user['role'];
 echo json_encode($user);
+?>

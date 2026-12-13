@@ -33,4 +33,4 @@ session_regenerate_id(true);
 $_SESSION['user_id'] = $pdo->lastInsertId();
 $_SESSION['role'] = 'user';
 
-echo json_encode(['nama' => $nama, 'role' => 'user']);
+echo json_encode(['username' => $username, 'nama' => $nama, 'role' => 'user']);
