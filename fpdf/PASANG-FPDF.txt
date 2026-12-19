@@ -1,0 +1,6 @@
+Untuk Export PDF, unduh FPDF dari https://www.fpdf.org lalu extract.
+Letakkan file fpdf.php dan folder "font" di dalam folder ini (fpdf).
+Hasil akhirnya:
+  fpdf/fpdf.php
+  fpdf/font/...
+Setelah itu file PASANG-FPDF.txt ini boleh dihapus.
