@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -32,7 +32,7 @@ $daftar = ambil_semua("SELECT c.nama, COUNT(k.id) AS jumlah
                        ORDER BY c.id");
 
 $halaman = 'kategori';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Data Kategori</h3>
             <div class="card p-3 shadow-sm">

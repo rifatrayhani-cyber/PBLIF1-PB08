@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 
 // kalau sudah login langsung ke dashboard
 if (isset($_SESSION['user_id'])) {
@@ -35,7 +35,7 @@ if (isset($_POST['login'])) {
     $error = true;
 }
 
-include 'auth_atas.php';
+include 'includes/auth_atas.php';
 ?>
                 <h4 class="fw-bold mb-2">Masuk</h4>
                 <p class="text-muted small mb-4">Masuk ke akun Jadwalin</p>
@@ -48,4 +48,4 @@ include 'auth_atas.php';
                     <?php } ?>
                 </form>
                 <p class="small text-center mt-3 mb-0">Belum punya akun? <a href="register.php">Daftar</a></p>
-<?php include 'auth_bawah.php'; ?>
+<?php include 'includes/auth_bawah.php'; ?>

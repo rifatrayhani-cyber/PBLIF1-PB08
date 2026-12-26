@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 

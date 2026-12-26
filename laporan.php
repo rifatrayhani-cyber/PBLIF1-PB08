@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -22,7 +22,7 @@ foreach (ambil_semua("SELECT nama FROM kategori ORDER BY id") as $baris) {
 $filter = http_build_query(['tanggal' => $f_tanggal, 'kategori' => $f_kategori, 'status' => $f_status]);
 
 $halaman = 'laporan';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Laporan Kegiatan</h3>
             <div class="card p-3 shadow-sm">

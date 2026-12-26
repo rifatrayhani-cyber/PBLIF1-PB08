@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -38,7 +38,7 @@ $daftar = ambil_semua("SELECT d.kegiatan_id, d.user_id, d.status, d.dibuat,
                        ORDER BY (d.status = 'Menunggu') DESC, d.dibuat DESC");
 
 $halaman = 'pendaftaran';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Pendaftaran Peserta</h3>
             <div class="card p-3 shadow-sm">

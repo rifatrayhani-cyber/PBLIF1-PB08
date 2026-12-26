@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -101,7 +101,7 @@ foreach (ambil_semua("SELECT nama FROM kategori ORDER BY id") as $baris) {
 $daftar_pic = ambil_semua("SELECT id, nama, nim, username, no_hp, instagram FROM users WHERE role = 'user' ORDER BY nama");
 
 $halaman = 'kegiatan';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4"><?= $k['id'] > 0 ? 'Edit Kegiatan' : 'Tambah Kegiatan' ?></h3>
 

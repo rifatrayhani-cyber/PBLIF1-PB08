@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -70,7 +70,7 @@ if (count($daftar_kegiatan) > 0) {
 }
 
 $halaman = 'peserta';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Peserta dan Kehadiran</h3>
 

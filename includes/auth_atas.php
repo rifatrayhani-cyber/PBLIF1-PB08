@@ -1,4 +1,4 @@
-<?php include 'head.php'; ?>
+<?php include 'includes/head.php'; ?>
 <body class="d-flex flex-column min-vh-100">
 
     <div class="container my-auto">

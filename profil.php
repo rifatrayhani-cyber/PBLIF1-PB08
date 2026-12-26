@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 
 $uid = (int) $user['id'];
@@ -101,7 +101,7 @@ if (isset($_POST['aksi'])) {
 }
 
 $halaman = 'profil';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Profil Saya</h3>
             <div class="row g-4">

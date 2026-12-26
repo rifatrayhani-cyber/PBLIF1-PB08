@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 
 if (isset($_SESSION['user_id'])) {
     pindah('index.php');
@@ -38,7 +38,7 @@ if (isset($_POST['daftar'])) {
     }
 }
 
-include 'auth_atas.php';
+include 'includes/auth_atas.php';
 ?>
                 <h4 class="fw-bold mb-2">Daftar</h4>
                 <p class="text-muted small mb-4">Buat akun baru</p>
@@ -53,4 +53,4 @@ include 'auth_atas.php';
                     <?php } ?>
                 </form>
                 <p class="small text-center mt-3 mb-0">Sudah punya akun? <a href="login.php">Masuk</a></p>
-<?php include 'auth_bawah.php'; ?>
+<?php include 'includes/auth_bawah.php'; ?>

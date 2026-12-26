@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 
 $uid = (int) $user['id'];
@@ -106,7 +106,7 @@ foreach (ambil_semua("SELECT nama FROM kategori ORDER BY id") as $baris) {
 }
 
 $halaman = 'kegiatan';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Data Kegiatan</h3>
             <div class="card p-3 shadow-sm">

@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 wajib_admin();
 
@@ -23,7 +23,7 @@ $daftar = ambil_semua("SELECT u.id, u.username, u.nama, u.nim, u.jabatan, u.prod
                        FROM users u WHERE u.role = 'user' ORDER BY u.nama");
 
 $halaman = 'pengguna';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Data Pengguna</h3>
             <div class="card p-3 shadow-sm">

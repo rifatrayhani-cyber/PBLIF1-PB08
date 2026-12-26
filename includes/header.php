@@ -1,7 +1,7 @@
 <?php
 // bagian atas semua halaman setelah login: sidebar dan navbar
 // halaman yang memanggil harus mengisi $halaman dan sudah memanggil wajib_login()
-include 'head.php';
+include 'includes/head.php';
 ?>
 <body class="d-flex flex-column min-vh-100">
 

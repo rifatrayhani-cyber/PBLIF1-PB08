@@ -1,6 +1,6 @@
 <?php
-include 'koneksi.php';
-include 'fungsi.php';
+include 'config/koneksi.php';
+include 'config/fungsi.php';
 wajib_login();
 
 $uid = (int) $user['id'];
@@ -34,7 +34,7 @@ if ($tanggal !== '') {
 }
 
 $halaman = 'dashboard';
-include 'header.php';
+include 'includes/includes/footer.php';
 ?>
             <h3 class="fw-bold mb-4">Dashboard</h3>
             <div class="row g-3 mb-4">
