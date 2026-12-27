@@ -176,7 +176,7 @@ body.role-user .admin-only {
     background-color: #2b4c7e; /* cadangan kalau gambar gagal dimuat */
     background-image:
         linear-gradient(rgba(27, 47, 77, 0.65), rgba(27, 47, 77, 0.65)),
-        url("POLTEKHITAMPUTIH.jpeg");
+        url('gambar/POLTEKHITAMPUTIH.jpeg');
     background-size: cover;
     background-position: center;
 }

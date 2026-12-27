@@ -10,7 +10,7 @@ include 'head.php';
         <div class="sidebar p-3 text-white">
             <h4 class="fw-bold px-3 py-2 border-bottom border-secondary mb-2 mb-lg-4 d-flex justify-content-between align-items-center">
                 <a href="index.php" class="text-white text-decoration-none d-flex align-items-center gap-2">
-                    <span class="logo-badge logo-badge-sm"><img src="LOGOFIXJADWALIN.png" alt="Logo Jadwalin"></span>Jadwalin
+                    <span class="logo-badge logo-badge-sm"><img src="gambar/LOGOFIXJADWALIN.png" alt="Logo Jadwalin"></span>Jadwalin
                 </a>
                 <button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu-sidebar" title="Menu"><i class="bi bi-list"></i></button>
             </h4>
