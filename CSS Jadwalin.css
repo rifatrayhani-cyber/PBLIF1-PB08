@@ -1,0 +1,194 @@
+body {
+    background-color: var(--bs-tertiary-bg);   /* ikut tema light/dark */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background-color: #2b4c7e;
+    flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 12px 20px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.sidebar li {
+    list-style: none;
+}
+
+/* Layout */
+.main-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.content-area {
+    flex-grow: 1;
+    min-width: 0;
+    padding: 25px 35px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #6c757d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Login */
+.login-card {
+    max-width: 850px;
+    margin: 80px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.btn-tema-login {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.login-left {
+    background-color: #2b4c7e;
+    color: #ffffff;
+    padding: 50px;
+}
+
+.login-right {
+    background-color: var(--bs-body-bg);
+    padding: 50px;
+}
+
+.login-desc {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Hak akses: user tidak melihat apa pun yang bertanda kecuali admin */
+body.role-user .admin-only {
+    display: none !important;
+}
+
+/* dark mode */
+[data-bs-theme="dark"] .sidebar,
+[data-bs-theme="dark"] .login-left {
+    background-color: #1b2f4d;
+}
+
+/* judul tabel memakai warna latar tema, bukan putih tetap */
+.table thead th {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.btn-tema {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* Logo */
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-badge-lg {
+    width: 72px;
+    height: 72px;
+    padding: 1px;
+}
+
+.logo-badge-sm {
+    width: 36px;
+    height: 36px;
+    padding: 1px;
+    border-radius: 8px;
+}
+
+/* Responsif */
+.table-responsive .table th,
+.table-responsive .table td {
+    white-space: nowrap;
+}
+
+.table .form-select-sm {
+    min-width: 130px;
+}
+
+@media (max-width: 991.98px) {
+    .main-wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+    .content-area {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .login-left,
+    .login-right {
+        padding: 30px;
+    }
+}
+
+/* Latar gambar untuk sidebar dan panel login */
+.sidebar,
+.login-left {
+    background-color: #2b4c7e; /* cadangan kalau gambar gagal dimuat */
+    background-image:
+        linear-gradient(rgba(27, 47, 77, 0.65), rgba(27, 47, 77, 0.65)),
+        url('gambar/POLTEKHITAMPUTIH.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Ikon menu sidebar */
+.sidebar .nav-link .bi {
+    display: inline-block;
+    width: 1.6rem;       /* lebar tetap supaya tulisan sejajar rapi */
+    pointer-events: none; /* klik di ikon tetap dianggap klik di menu */
+}
+
+/* admin tidak punya biodata */
+body:not(.role-user) .user-only {
+    display: none !important;
+}
